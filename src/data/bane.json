@@ -3,6 +3,11 @@
   "bane": "Torreby Golfklubb",
   "slope": null,
   "rating": null,
+  "oversiktskart": {
+    "bilde": "banen-oversikt.webp",
+    "alt": "Oversiktskart over Torreby Golfklubb med alle 18 hull",
+    "kreditt": "Kart: Caddee og Torreby GK"
+  },
   "tees": [
     {
       "id": "vit",

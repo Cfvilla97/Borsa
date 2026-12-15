@@ -19,6 +19,7 @@ export function lagBanen(el) {
   el.innerHTML = `
     ${seksjonstopp(bane.bane, 'Atten <em>hull</em>', 'Par, index og lengde for hvert hull. Velg din tee, og trykk på et hull for detaljer.')}
     <div class="banen__fakta" data-fakta></div>
+    ${kartHTML()}
     <div class="tee-valg" role="radiogroup" aria-label="Velg tee">
       ${bane.tees
         .map(
@@ -53,6 +54,17 @@ export function lagBanen(el) {
   });
 
   tegn(el);
+}
+
+// Oversiktskartet vises bare hvis det er lagt inn i bane.json.
+function kartHTML() {
+  const k = bane.oversiktskart;
+  if (!k) return '';
+  return `
+    <figure class="banen__kart">
+      <img src="${import.meta.env.BASE_URL}bilder/${esc(k.bilde)}" alt="${esc(k.alt)}" loading="lazy" decoding="async" />
+      <figcaption>${esc(k.kreditt)}</figcaption>
+    </figure>`;
 }
 
 // Tegner tallene på nytt etter valgt tee.

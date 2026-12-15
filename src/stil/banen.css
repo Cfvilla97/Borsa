@@ -41,6 +41,33 @@
   color: var(--dempet);
 }
 
+/* Oversiktskartet går helt ut til kantene på mobil, så detaljene blir store nok */
+.banen__kart {
+  margin: 0 calc(var(--kant) * -1) 2rem;
+}
+
+.banen__kart img {
+  width: 100%;
+  height: auto;
+}
+
+.banen__kart figcaption {
+  padding: 0.4rem var(--kant) 0;
+  font-family: var(--f-ui);
+  font-size: 0.68rem;
+  color: var(--dempet);
+}
+
+@media (min-width: 900px) {
+  .banen__kart {
+    margin: 0 0 2.5rem;
+  }
+
+  .banen__kart img {
+    border-radius: var(--rund);
+  }
+}
+
 /* Tee-knappene ruller sidelengs på smale skjermer i stedet for å bryte linjen */
 .tee-valg {
   display: flex;
