@@ -216,6 +216,9 @@
   padding: 2rem var(--kant) calc(1.5rem + env(safe-area-inset-bottom));
   background: var(--krem);
   color: var(--blekk);
+  max-height: 94svh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .hullvisning::backdrop {
@@ -263,6 +266,28 @@
 .hullvisning__tees li.er-valgt {
   opacity: 1;
   font-weight: 600;
+}
+
+/* Hullkartet er høyt og smalt. Vi begrenser høyden så lengdene under
+   fortsatt synes uten mye scrolling på mobil. */
+.hullvisning__kart {
+  margin: 0 0 1.25rem;
+  background: #fff;
+  border-radius: var(--rund);
+  padding: 0.5rem;
+}
+
+.hullvisning__kart img {
+  width: 100%;
+  height: 46svh;
+  object-fit: contain;
+}
+
+.hullvisning__kart figcaption {
+  text-align: right;
+  font-family: var(--f-ui);
+  font-size: 0.62rem;
+  color: var(--dempet);
 }
 
 /* Linjen viser lengden i forhold til lengste tee på hullet */

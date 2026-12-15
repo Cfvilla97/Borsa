@@ -134,6 +134,11 @@ function apneHull(nr) {
         <p class="hullvisning__nr">${nr}</p>
         <p class="hullvisning__meta">Par ${h.par} · Index ${h.index}</p>
       </div>
+      ${
+        h.bilde
+          ? `<figure class="hullvisning__kart"><img src="${import.meta.env.BASE_URL}bilder/${esc(h.bilde)}" alt="Hullkart for hull ${nr}" decoding="async" /><figcaption>Kart: Caddee</figcaption></figure>`
+          : '<div class="hullvisning__flyover">Hullkart kommer</div>'
+      }
       <ul class="hullvisning__tees">
         ${bane.tees
           .map(
@@ -148,13 +153,15 @@ function apneHull(nr) {
           .join('')}
       </ul>
       ${h.ikkeBekreftet ? `<p class="hullvisning__varsel">Lengdene på dette hullet sjekkes mot scorekortet.</p>` : ''}
-      <div class="hullvisning__flyover">Flyover kommer</div>
       <nav class="hullvisning__nav">
         <button type="button" data-gaa="${forrige}" aria-label="Hull ${forrige}">‹ ${forrige}</button>
         <button type="button" data-lukk>Lukk</button>
         <button type="button" data-gaa="${neste}" aria-label="Hull ${neste}">${neste} ›</button>
       </nav>`;
     if (!dialog.open) dialog.showModal();
+    // Dialogen setter fokus på første knapp, som ligger nederst. Vi starter
+    // likevel øverst, så hullnummeret er det første du ser.
+    dialog.scrollTop = 0;
   };
 
   medOvergang(fyll);

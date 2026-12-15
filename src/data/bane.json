@@ -1,5 +1,5 @@
 {
-  "_hvorfor": "Hulldata for Torreby GK, lest fra Caddee-guiden. Lengder i meter. Hull med 'ikkeBekreftet' får et lite varsel på siden til de er sjekket mot scorekortet: slett feltet når lengden er bekreftet.",
+  "_hvorfor": "Hulldata for Torreby GK, lest fra Caddee-guiden. Lengder i meter. Hull med 'ikkeBekreftet' får et lite varsel på siden til de er sjekket mot scorekortet: slett feltet når lengden er bekreftet. 'bilde' er hullkartet i public/bilder (fra Caddee, brukt med tillatelse).",
   "bane": "Torreby Golfklubb",
   "slope": null,
   "rating": null,
@@ -47,7 +47,8 @@
         "bla": 379,
         "rod": 352,
         "orange": 280
-      }
+      },
+      "bilde": "hull/hull-1.webp"
     },
     {
       "hull": 2,
@@ -59,7 +60,8 @@
         "bla": 324,
         "rod": 280,
         "orange": 227
-      }
+      },
+      "bilde": "hull/hull-2.webp"
     },
     {
       "hull": 3,
@@ -71,7 +73,8 @@
         "bla": 372,
         "rod": 313,
         "orange": 258
-      }
+      },
+      "bilde": "hull/hull-3.webp"
     },
     {
       "hull": 4,
@@ -83,7 +86,8 @@
         "bla": 428,
         "rod": 388,
         "orange": 299
-      }
+      },
+      "bilde": "hull/hull-4.webp"
     },
     {
       "hull": 5,
@@ -95,7 +99,8 @@
         "bla": 138,
         "rod": 105,
         "orange": 105
-      }
+      },
+      "bilde": "hull/hull-5.webp"
     },
     {
       "hull": 6,
@@ -107,7 +112,8 @@
         "bla": 307,
         "rod": 286,
         "orange": 209
-      }
+      },
+      "bilde": "hull/hull-6.webp"
     },
     {
       "hull": 7,
@@ -119,7 +125,8 @@
         "bla": 255,
         "rod": 255,
         "orange": 198
-      }
+      },
+      "bilde": "hull/hull-7.webp"
     },
     {
       "hull": 8,
@@ -131,7 +138,8 @@
         "bla": 394,
         "rod": 390,
         "orange": 315
-      }
+      },
+      "bilde": "hull/hull-8.webp"
     },
     {
       "hull": 9,
@@ -143,7 +151,8 @@
         "bla": 168,
         "rod": 115,
         "orange": 115
-      }
+      },
+      "bilde": "hull/hull-9.webp"
     },
     {
       "hull": 10,
@@ -156,7 +165,8 @@
         "rod": 109,
         "orange": 109
       },
-      "ikkeBekreftet": "Alle tees står oppført med 109 meter. Sjekkes mot scorekortet."
+      "ikkeBekreftet": "Alle tees står oppført med 109 meter. Sjekkes mot scorekortet.",
+      "bilde": "hull/hull-10.webp"
     },
     {
       "hull": 11,
@@ -168,7 +178,8 @@
         "bla": 443,
         "rod": 418,
         "orange": 418
-      }
+      },
+      "bilde": "hull/hull-11.webp"
     },
     {
       "hull": 12,
@@ -180,7 +191,8 @@
         "bla": 143,
         "rod": 112,
         "orange": 112
-      }
+      },
+      "bilde": "hull/hull-12.webp"
     },
     {
       "hull": 13,
@@ -193,7 +205,8 @@
         "rod": 183,
         "orange": 130
       },
-      "ikkeBekreftet": "Stort sprang fra vit (279) til gul (216). Sjekkes mot scorekortet."
+      "ikkeBekreftet": "Stort sprang fra vit (279) til gul (216). Sjekkes mot scorekortet.",
+      "bilde": "hull/hull-13.webp"
     },
     {
       "hull": 14,
@@ -205,7 +218,8 @@
         "bla": 392,
         "rod": 354,
         "orange": 354
-      }
+      },
+      "bilde": "hull/hull-14.webp"
     },
     {
       "hull": 15,
@@ -217,7 +231,8 @@
         "bla": 269,
         "rod": 265,
         "orange": 201
-      }
+      },
+      "bilde": "hull/hull-15.webp"
     },
     {
       "hull": 16,
@@ -229,7 +244,8 @@
         "bla": 126,
         "rod": 126,
         "orange": 126
-      }
+      },
+      "bilde": "hull/hull-16.webp"
     },
     {
       "hull": 17,
@@ -242,7 +258,8 @@
         "rod": 278,
         "orange": 259
       },
-      "ikkeBekreftet": "Stort sprang fra vit (387) til gul (313). Sjekkes mot scorekortet."
+      "ikkeBekreftet": "Stort sprang fra vit (387) til gul (313). Sjekkes mot scorekortet.",
+      "bilde": "hull/hull-17.webp"
     },
     {
       "hull": 18,
@@ -254,7 +271,8 @@
         "bla": 270,
         "rod": 266,
         "orange": 224
-      }
+      },
+      "bilde": "hull/hull-18.webp"
     }
   ]
 }
