@@ -1,0 +1,118 @@
+/*
+  Lysbildeshowet. Bildene ligger i en vannrett rad med scroll-snap, slik at
+  sveiping på mobil føles naturlig og alltid stopper på et helt bilde.
+*/
+
+.galleri {
+  background: var(--gronn-mork);
+  color: var(--krem);
+  padding-bottom: 1.5rem;
+}
+
+.galleri__rad {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.galleri__rad::-webkit-scrollbar {
+  display: none;
+}
+
+.galleri__bilde {
+  position: relative;
+  flex: 0 0 100%;
+  min-width: 0;
+  margin: 0;
+  scroll-snap-align: start;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.galleri__bilde img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.galleri__bilde figcaption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 2.5rem var(--kant) 1rem;
+  background: linear-gradient(180deg, transparent, rgba(10, 22, 14, 0.75));
+  font-style: italic;
+  font-size: 0.95rem;
+}
+
+.galleri__bunn {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem var(--kant) 0;
+  max-width: var(--maks);
+  margin: 0 auto;
+}
+
+.galleri__tittel,
+.galleri__kreditt {
+  margin: 0;
+  font-family: var(--f-ui);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: rgba(246, 241, 228, 0.6);
+}
+
+.galleri__kreditt {
+  text-align: right;
+}
+
+.galleri__prikker {
+  display: flex;
+  gap: 0.15rem;
+}
+
+/* Knappene er store nok til å treffe med tommelen, men prikken er liten */
+.galleri__prikker button {
+  width: 1.2rem;
+  height: 1.6rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.galleri__prikker button::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(246, 241, 228, 0.35);
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.galleri__prikker button[aria-current='true']::before {
+  background: var(--gull-lys);
+  transform: scale(1.4);
+}
+
+@media (max-width: 520px) {
+  .galleri__bunn {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .galleri__kreditt {
+    text-align: center;
+  }
+}
+
+@media (min-width: 900px) {
+  .galleri__bilde {
+    aspect-ratio: 21 / 9;
+  }
+}

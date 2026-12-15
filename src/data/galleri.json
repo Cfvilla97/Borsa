@@ -1,0 +1,18 @@
+{
+  "_hvorfor": "Bildene i lysbildeshowet, i den rekkefølgen de vises. 'sekunder' er hvor lenge hvert bilde står. Bildene er hentet fra galleriet til Torreby GK og brukes med tillatelse.",
+  "tittel": "Torreby i bilder",
+  "sekunder": 3,
+  "kreditt": "Foto: Torreby GK",
+  "bilder": [
+    {"bilde": "galleri/slottet.webp", "tekst": "Slottet en sommerdag"},
+    {"bilde": "galleri/gullmarn.webp", "tekst": "Gullmarsfjorden"},
+    {"bilde": "galleri/hull-3-og-8.webp", "tekst": "Utsikt over hull 3 og 8"},
+    {"bilde": "galleri/fjorden-bak-greenen.webp", "tekst": "Fjorden bak greenen"},
+    {"bilde": "galleri/fairway.webp", "tekst": "Lange fairways mellom eikene"},
+    {"bilde": "galleri/slottet-fra-banen.webp", "tekst": "Slottet sett fra banen"},
+    {"bilde": "galleri/forste-tee.webp", "tekst": "Første tee"},
+    {"bilde": "galleri/slottet-fra-lufta.webp", "tekst": "Slottet i morgentåke"},
+    {"bilde": "galleri/utsikt-leilighet.webp", "tekst": "Utsikten fra en av leilighetene"},
+    {"bilde": "galleri/slottet-for.webp", "tekst": "Slottet for over hundre år siden"}
+  ]
+}

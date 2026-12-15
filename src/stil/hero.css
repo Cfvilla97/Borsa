@@ -15,9 +15,24 @@
 .hero__bilde {
   position: absolute;
   inset: 0;
-  background: url('/bilder/torreby-slott-luft.webp') center / cover no-repeat;
+  background: url('/bilder/torreby-hero-poster.webp') center / cover no-repeat;
   /* Langsom zoom gir liv uten å stjele oppmerksomhet */
   animation: rolig-zoom 24s ease-out both;
+}
+
+/* Bakgrunnsvideo. Ligger under gradienten (::after) og tones inn når den spiller. */
+.hero__bilde video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+.hero__bilde video.er-klar {
+  opacity: 1;
 }
 
 /* Mørk gradient over bildet, så teksten alltid er lesbar */

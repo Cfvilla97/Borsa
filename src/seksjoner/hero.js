@@ -21,6 +21,31 @@ export function lagHero(el) {
   `;
 
   visNedtelling(el.querySelector('[data-nedtelling]'));
+  leggTilVideo(el.querySelector('.hero__bilde'));
+}
+
+// Bakgrunnsvideoen legges til med JavaScript i stedet for i HTML, slik at
+// vi kan hoppe over den for de som har bedt om mindre bevegelse eller
+// sparer data. De ser bare stillbildet, som allerede ligger i CSS.
+function leggTilVideo(beholder) {
+  const rolig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const sparerData = navigator.connection?.saveData;
+  if (rolig || sparerData) return;
+
+  const video = document.createElement('video');
+  // muted og playsinline må til for at mobiler skal spille av automatisk
+  video.muted = true;
+  video.loop = true;
+  video.autoplay = true;
+  video.playsInline = true;
+  video.setAttribute('playsinline', '');
+  video.preload = 'auto';
+  video.poster = `${import.meta.env.BASE_URL}bilder/torreby-hero-poster.webp`;
+  video.src = `${import.meta.env.BASE_URL}video/torreby-hero.mp4`;
+  // Videoen tones inn først når den faktisk spiller, så det ikke blinker
+  video.addEventListener('playing', () => video.classList.add('er-klar'), { once: true });
+  beholder.prepend(video);
+  video.play().catch(() => {});
 }
 
 // Viser antall dager til første dag. Vi regner i hele dager fordi timer og

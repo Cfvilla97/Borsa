@@ -39,16 +39,16 @@
     {
       "id": "leilighet",
       "tittel": "En leilighet",
-      "tekst": "Mer plass for de som deler. Detaljene kommer sammen med romfordelingen.",
-      "bilde": null,
-      "alt": ""
+      "tekst": "Mer plass for de som deler, og utsikt rett ut over banen. Detaljene kommer sammen med romfordelingen.",
+      "bilde": "galleri/utsikt-leilighet.webp",
+      "alt": "Utsikt fra en leilighet på slottet ut over en green og fairway"
     },
     {
       "id": "banen",
       "tittel": "Ut på banen",
       "tekst": "Første tee ligger et steinkast fra slottstrappen.",
-      "bilde": null,
-      "alt": ""
+      "bilde": "galleri/hull-3-og-8.webp",
+      "alt": "Utsikt over hull 3 og 8 på Torreby"
     }
   ]
 }
