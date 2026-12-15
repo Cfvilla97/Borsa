@@ -65,3 +65,4 @@ public/bilder/        bilder, kopieres rett til den ferdige siden
 
 Siden bygges og publiseres av Cloudflare Pages hver gang `main` oppdateres på GitHub.
 Innstillinger i Cloudflare: byggkommando `npm run build`, mappe `dist`.
+Se HOSTING.md for domene, DNS og hvordan det gamle Pages-prosjektet byttes ut.

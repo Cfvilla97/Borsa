@@ -17,7 +17,10 @@ export function lagHero(el) {
       <div class="hero__nedtelling" data-nedtelling></div>
       <a class="knapp knapp--gull" href="#slottet">Gå inn</a>
     </div>
-    <p class="hero__valgt">Destinasjon valgt av ${esc(arr.valgtAv)}, vinner 2026</p>
+    <a class="hero__valgt" href="#historikk">
+      ${arr.valgtAvBilde ? `<img src="${import.meta.env.BASE_URL}bilder/${esc(arr.valgtAvBilde)}" alt="" width="40" height="40" />` : ''}
+      <span>Destinasjon valgt av ${esc(arr.valgtAv)}, vinner 2026</span>
+    </a>
   `;
 
   visNedtelling(el.querySelector('[data-nedtelling]'));

@@ -9,7 +9,7 @@
   color: var(--krem);
   overflow: hidden;
   background: var(--gronn-mork);
-  padding: 6rem var(--kant) 4rem;
+  padding: 6rem var(--kant) 9rem;
 }
 
 .hero__bilde {
@@ -127,14 +127,33 @@
 
 .hero__valgt {
   position: absolute;
-  bottom: 1.5rem;
-  left: 0;
-  right: 0;
-  margin: 0;
+  /* Over bunnmenyen på mobil, så linjen ikke skjules bak den */
+  bottom: calc(var(--bunnmeny-hoyde) + env(safe-area-inset-bottom) + 1rem);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  white-space: nowrap;
+  text-decoration: none;
   font-family: var(--f-ui);
   font-size: 0.68rem;
   letter-spacing: 0.1em;
-  color: rgba(246, 241, 228, 0.5);
+  color: rgba(246, 241, 228, 0.7);
+}
+
+.hero__valgt img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gull-lys);
+  object-fit: cover;
+}
+
+@media (min-width: 900px) {
+  .hero__valgt {
+    bottom: 1.5rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
