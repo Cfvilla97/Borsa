@@ -1,0 +1,316 @@
+/* Banen: fakta, tee-valg, hullkort og detaljvisning for ett hull. */
+
+.banen__fakta {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--linje);
+  border-bottom: 1px solid var(--linje);
+  margin-bottom: 1.75rem;
+}
+
+.banen__fakta div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem 0.25rem;
+}
+
+.banen__fakta div + div {
+  border-left: 1px solid var(--linje);
+}
+
+.banen__fakta strong {
+  font-family: var(--f-tittel);
+  font-size: 1.8rem;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.banen__fakta strong.er-tom {
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--dempet);
+  padding: 0.35rem 0;
+}
+
+.banen__fakta span {
+  font-family: var(--f-ui);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--dempet);
+}
+
+/* Tee-knappene ruller sidelengs på smale skjermer i stedet for å bryte linjen */
+.tee-valg {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin: 0 calc(var(--kant) * -1) 2rem;
+  padding: 0 var(--kant);
+}
+
+.tee-valg::-webkit-scrollbar {
+  display: none;
+}
+
+.tee-valg button {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+  font-family: var(--f-ui);
+  font-size: 0.82rem;
+  padding: 0.6rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid var(--linje);
+  background: #fff;
+  color: var(--blekk);
+  cursor: pointer;
+}
+
+.tee-valg button[aria-checked='true'] {
+  background: var(--gronn);
+  border-color: var(--gronn);
+  color: var(--krem);
+}
+
+.tee-prikk {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: var(--tee);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.18);
+  flex-shrink: 0;
+}
+
+.banen__ni {
+  font-size: 1.5rem;
+  margin: 0 0 0.75rem;
+}
+
+.hull-liste {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 2.5rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+}
+
+.hull-kort {
+  position: relative;
+  width: 100%;
+  display: grid;
+  gap: 0.1rem;
+  text-align: left;
+  padding: 0.9rem 0.85rem;
+  border: 0;
+  border-radius: var(--rund);
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(22, 48, 31, 0.06), 0 6px 18px rgba(22, 48, 31, 0.05);
+  color: var(--blekk);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hull-kort:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 2px 4px rgba(22, 48, 31, 0.08), 0 12px 24px rgba(22, 48, 31, 0.08);
+}
+
+.hull-kort__nr {
+  font-family: var(--f-tittel);
+  font-size: 2.2rem;
+  line-height: 1;
+  color: var(--gronn);
+}
+
+.hull-kort__par {
+  font-family: var(--f-ui);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.hull-kort__lengde {
+  font-family: var(--f-ui);
+  font-size: 0.78rem;
+}
+
+.hull-kort__index {
+  font-family: var(--f-ui);
+  font-size: 0.66rem;
+  color: var(--dempet);
+}
+
+/* Lite merke på hull der lengden ikke er sjekket mot scorekortet ennå */
+.hull-kort__flagg {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  width: 1.1rem;
+  height: 1.1rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(184, 146, 42, 0.18);
+  color: #7c5f12;
+  font-family: var(--f-ui);
+  font-size: 0.65rem;
+  font-weight: 700;
+}
+
+.hull-sum {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  padding: 0.8rem 1rem;
+  border-radius: var(--rund);
+  background: var(--krem-mork);
+  font-family: var(--f-ui);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.banen__merknad {
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--dempet);
+}
+
+/* Detaljvisningen. På mobil glir den opp fra bunnen som et ark. */
+.hullvisning {
+  width: 100%;
+  max-width: 30rem;
+  margin: auto auto 0;
+  border: 0;
+  border-radius: 24px 24px 0 0;
+  padding: 2rem var(--kant) calc(1.5rem + env(safe-area-inset-bottom));
+  background: var(--krem);
+  color: var(--blekk);
+}
+
+.hullvisning::backdrop {
+  background: rgba(10, 22, 14, 0.6);
+  backdrop-filter: blur(3px);
+}
+
+.hullvisning__topp {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.hullvisning__nr {
+  font-family: var(--f-tittel);
+  font-size: 5.5rem;
+  line-height: 1;
+  margin: 0;
+  color: var(--gronn);
+}
+
+.hullvisning__meta {
+  font-family: var(--f-ui);
+  font-weight: 600;
+  margin: 0.25rem 0 0;
+}
+
+.hullvisning__tees {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.25rem;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.hullvisning__tees li {
+  display: grid;
+  grid-template-columns: auto 4rem 1fr 3.5rem;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--f-ui);
+  font-size: 0.85rem;
+  opacity: 0.6;
+}
+
+.hullvisning__tees li.er-valgt {
+  opacity: 1;
+  font-weight: 600;
+}
+
+/* Linjen viser lengden i forhold til lengste tee på hullet */
+.hullvisning__strek {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--gronn) calc(var(--andel) * 100%), var(--krem-mork) 0);
+}
+
+.hullvisning__m {
+  text-align: right;
+}
+
+.hullvisning__varsel {
+  font-size: 0.8rem;
+  color: #7c5f12;
+  background: rgba(184, 146, 42, 0.12);
+  padding: 0.6rem 0.9rem;
+  border-radius: 10px;
+}
+
+.hullvisning__flyover {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--rund);
+  margin-bottom: 1.25rem;
+  background: linear-gradient(160deg, var(--gronn-lys), var(--gronn-mork));
+  color: rgba(246, 241, 228, 0.6);
+  font-family: var(--f-ui);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.hullvisning__nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.hullvisning__nav button {
+  font-family: var(--f-ui);
+  font-size: 0.85rem;
+  padding: 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--linje);
+  background: #fff;
+  color: var(--blekk);
+  cursor: pointer;
+}
+
+.hullvisning__nav [data-lukk] {
+  background: var(--gronn);
+  color: var(--krem);
+  border-color: var(--gronn);
+}
+
+@media (min-width: 640px) {
+  .hull-liste {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+@media (min-width: 900px) {
+  .hull-liste {
+    grid-template-columns: repeat(9, 1fr);
+  }
+
+  .hull-sum {
+    grid-column: 1 / -1;
+  }
+
+  .hullvisning {
+    margin: auto;
+    border-radius: 24px;
+  }
+}

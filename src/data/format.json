@@ -1,0 +1,50 @@
+{
+  "_hvorfor": "Konkurranseformatet. 'bekreftet' styrer merket 'Foreløpig' øverst i seksjonen. Sett den til true når formatet for 2027 er spikret. Lagstørrelsene regnes ut automatisk fra antall spillere i arrangement.json, så de stemmer selv om antallet endres.",
+  "bekreftet": false,
+  "grunnlag": "Basert på formatet fra 2026",
+  "dager": [
+    {
+      "dag": "Fredag",
+      "runde": "Runde 1",
+      "navn": "4-mannsscramble",
+      "lagstorrelse": 4,
+      "punkter": [
+        "Handicap: 15 prosent av lagets samlede handicap",
+        "Poeng 5 til 1 per lag etter plassering i flighten",
+        "Closest på ett par 3 foran og ett bak gir individuelle bonuspoeng"
+      ]
+    },
+    {
+      "dag": "Lørdag",
+      "runde": "Runde 2",
+      "navn": "Pro/AM shamble",
+      "lagstorrelse": 4,
+      "punkter": [
+        "Alle slår ut, laget velger beste drive, og alle spiller ferdig egen ball",
+        "Handicap: pro 100 prosent, AM 20 prosent",
+        "Poeng 5 til 1, og ett ekstra poeng til beste pro",
+        "Closest på alle par 3, longest drive på hull 1 og 14"
+      ]
+    },
+    {
+      "dag": "Søndag",
+      "runde": "Runde 3",
+      "navn": "2-mannsscramble matchplay",
+      "lagstorrelse": 2,
+      "punkter": [
+        "Lagene settes etter stillingen: nummer 1 spiller med nummer 11, nummer 2 med nummer 12, og så videre",
+        "Handicap: 25 prosent av lagets samlede handicap",
+        "Vinnerlaget får like mange poeng som hull de er opp. Ingen dormy",
+        "Én mulligan på fremre og én på bakre ni per lag",
+        "Én reverse mulligan på fremre og én på bakre ni, brukt på motstanderen",
+        "Closest på alle par 3, longest drive på hull 1 og 18"
+      ]
+    }
+  ],
+  "ekstra": [
+    {"navn": "Split the G", "tekst": "Presisjon på treningsgreenen."},
+    {"navn": "Gone in 60 Seconds", "tekst": "Flest mulig baller på green på ett minutt."},
+    {"navn": "Årets Happy Gilmore", "tekst": "Lengst innenfor målområdet med tilløp."},
+    {"navn": "Dune 2", "tekst": "Beskrivelse kommer."}
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "_hvorfor": "Trekningen skjer utenfor nettet. Før trekningen: la 'lag' være en tom liste, så viser siden 'Trekning kommer' med datoen under (eller 'Dato kommer' hvis dato er null). Etter trekningen: fyll inn lagene, så vises de automatisk. Ingen spillernavn skal inn her før trekningen er gjort.",
+  "dato": null,
+  "datoTekst": null,
+  "lag": []
+}

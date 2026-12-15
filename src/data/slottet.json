@@ -1,0 +1,54 @@
+{
+  "_hvorfor": "Rommene i vandringen gjennom slottet, i den rekkefølgen de vises. Bytt rekkefølge ved å flytte blokkene. 'bilde' er en fil i public/bilder. Uten bilde vises en rolig fargeflate, så siden ser ferdig ut også før bildene er på plass. Alle tekster her er skrevet av oss, ikke kopiert fra slottets egne sider.",
+  "rom": [
+    {
+      "id": "utsiden",
+      "tittel": "Ankomsten",
+      "tekst": "Rød tegl, grønne tak og utsikt mot fjorden. Slottet ble reist i 1886 av nordmannen Niels Georg Sørensen, og i tre dager er det vårt.",
+      "bilde": "torreby-slott-luft.webp",
+      "alt": "Torreby Slott sett fra luften, med golfbanen og fjorden i bakgrunnen"
+    },
+    {
+      "id": "resepsjonen",
+      "tittel": "Resepsjonen",
+      "tekst": "Her starter helgen. Nøkler, bagasje og de første håndtrykkene.",
+      "bilde": null,
+      "alt": ""
+    },
+    {
+      "id": "biblioteket",
+      "tittel": "Biblioteket",
+      "tekst": "Rett til venstre for inngangen. Vårt eget rom om kveldene, til samtaler, kortstokk og gjennomgang av dagens slag.",
+      "bilde": null,
+      "alt": ""
+    },
+    {
+      "id": "selskapsstua",
+      "tittel": "Selskapsstua",
+      "tekst": "Lange bord, høyt under taket og middagen som runder av lørdagen.",
+      "bilde": null,
+      "alt": ""
+    },
+    {
+      "id": "suite",
+      "tittel": "En suite",
+      "tekst": "Sju suiter og 26 senger fordelt på slottet. Romfordelingen kommer.",
+      "bilde": null,
+      "alt": ""
+    },
+    {
+      "id": "leilighet",
+      "tittel": "En leilighet",
+      "tekst": "Mer plass for de som deler. Detaljene kommer sammen med romfordelingen.",
+      "bilde": null,
+      "alt": ""
+    },
+    {
+      "id": "banen",
+      "tittel": "Ut på banen",
+      "tekst": "Første tee ligger et steinkast fra slottstrappen.",
+      "bilde": null,
+      "alt": ""
+    }
+  ]
+}

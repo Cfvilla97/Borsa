@@ -1,0 +1,130 @@
+/* Forsiden. Fyller hele skjermen, med bildet langsomt zoomende i bakgrunnen. */
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  color: var(--krem);
+  overflow: hidden;
+  background: var(--gronn-mork);
+  padding: 6rem var(--kant) 4rem;
+}
+
+.hero__bilde {
+  position: absolute;
+  inset: 0;
+  background: url('/bilder/torreby-slott-luft.webp') center / cover no-repeat;
+  /* Langsom zoom gir liv uten å stjele oppmerksomhet */
+  animation: rolig-zoom 24s ease-out both;
+}
+
+/* Mørk gradient over bildet, så teksten alltid er lesbar */
+.hero__bilde::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(22, 48, 31, 0.55) 0%, rgba(22, 48, 31, 0.35) 40%, rgba(22, 48, 31, 0.9) 100%);
+}
+
+@keyframes rolig-zoom {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.hero__innhold {
+  position: relative;
+  max-width: 40rem;
+  animation: hero-inn 1.2s 0.2s ease-out both;
+}
+
+@keyframes hero-inn {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+.hero__tittel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: clamp(3.6rem, 17vw, 7.5rem);
+  font-weight: 400;
+  line-height: 0.92;
+  margin: 1rem 0 1.25rem;
+}
+
+.hero__tittel em {
+  color: var(--gull-lys);
+}
+
+.hero__aar {
+  font-family: var(--f-ui);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.5em;
+  margin-top: 1.1rem;
+  padding-left: 0.5em; /* veier opp for luften etter siste bokstav */
+  color: rgba(246, 241, 228, 0.8);
+}
+
+.hero__tagline {
+  font-style: italic;
+  font-size: 1.05rem;
+  margin: 0 0 0.5rem;
+}
+
+.hero__sted {
+  font-family: var(--f-ui);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: rgba(246, 241, 228, 0.7);
+  margin: 0 0 2rem;
+}
+
+.hero__nedtelling {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-bottom: 2rem;
+  font-family: var(--f-ui);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(246, 241, 228, 0.75);
+}
+
+.hero__nedtelling strong {
+  font-family: var(--f-tittel);
+  font-size: 3rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--krem);
+}
+
+.hero__valgt {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 0;
+  right: 0;
+  margin: 0;
+  font-family: var(--f-ui);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: rgba(246, 241, 228, 0.5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__bilde,
+  .hero__innhold {
+    animation: none;
+  }
+}

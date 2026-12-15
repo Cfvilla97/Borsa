@@ -1,0 +1,200 @@
+/*
+  Vandringen gjennom slottet. Hvert rom fyller skjermen. Når du scroller,
+  åpner bildet seg som en dør (fra innrammet til helt åpent) og glir sakte
+  videre mens du går til neste rom.
+
+  Animasjonen styres av scrollen med animation-timeline: view(). Det betyr
+  at nettleseren selv regner ut hvor langt rommet har kommet inn på skjermen,
+  uten JavaScript. Nettlesere som ikke støtter dette, får bare bildene uten
+  bevegelse og en enkel inntoning av teksten (se slottet.js).
+*/
+
+.slottet {
+  max-width: none;
+  padding-left: 0;
+  padding-right: 0;
+  padding-bottom: 0;
+  background: var(--gronn-mork);
+  color: var(--krem);
+}
+
+.slottet .seksjon__topp {
+  max-width: var(--maks);
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0 var(--kant);
+}
+
+.slottet .ingress {
+  color: rgba(246, 241, 228, 0.7);
+}
+
+/* Den smale listen over rom som følger med deg øverst */
+.vandring__spor {
+  position: sticky;
+  top: calc(3.6rem + env(safe-area-inset-top));
+  z-index: 10;
+  display: flex;
+  gap: 1.25rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  list-style: none;
+  margin: 0;
+  padding: 0.8rem var(--kant);
+  background: linear-gradient(180deg, rgba(22, 48, 31, 0.95), rgba(22, 48, 31, 0));
+  font-family: var(--f-ui);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.vandring__spor::-webkit-scrollbar {
+  display: none;
+}
+
+.vandring__spor li {
+  color: rgba(246, 241, 228, 0.4);
+  transition: color 0.3s ease;
+}
+
+.vandring__spor li.er-aktiv {
+  color: var(--gull-lys);
+}
+
+.rom {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  align-items: end;
+  overflow: hidden;
+}
+
+.rom__bilde {
+  position: absolute;
+  inset: 0;
+}
+
+.rom__bilde img,
+.rom__plassholder {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Fargeflate til vi har egne bilder. Hvert rom får en litt annen tone. */
+.rom__plassholder {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(217, 182, 90, 0.18), transparent 55%),
+    linear-gradient(160deg, var(--gronn-lys), var(--gronn-mork));
+}
+
+.rom:nth-child(even) .rom__plassholder {
+  background:
+    radial-gradient(circle at 70% 30%, rgba(217, 182, 90, 0.16), transparent 55%),
+    linear-gradient(200deg, #3b2a1a, var(--gronn-mork));
+}
+
+.rom__plassholder span {
+  font-family: var(--f-tittel);
+  font-size: clamp(8rem, 40vw, 16rem);
+  color: rgba(246, 241, 228, 0.07);
+}
+
+/* Skygge nederst, så teksten er lesbar på alle bilder */
+.rom__bilde::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 40%, rgba(10, 22, 14, 0.85) 100%);
+}
+
+.rom__innhold {
+  position: relative;
+  /* Ekstra luft nederst på mobil, så bunnmenyen ikke dekker teksten */
+  padding: 0 var(--kant) calc(var(--bunnmeny-hoyde) + 2.5rem);
+  max-width: 34rem;
+}
+
+.rom__nummer {
+  font-family: var(--f-ui);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gull-lys);
+  margin: 0 0 0.5rem;
+}
+
+.rom__tittel {
+  font-size: clamp(2.6rem, 11vw, 4.5rem);
+  margin-bottom: 0.75rem;
+}
+
+.rom__tekst {
+  margin: 0;
+  color: rgba(246, 241, 228, 0.85);
+}
+
+@supports (animation-timeline: view()) {
+  .rom__bilde {
+    animation: gaa-inn linear both;
+    animation-timeline: view();
+    animation-range: cover;
+  }
+
+  .rom__innhold {
+    animation: tekst-inn linear both;
+    animation-timeline: view();
+    animation-range: entry 10% entry 90%;
+  }
+}
+
+/* Døren åpner seg: bildet starter innrammet og forstørret, åpner seg helt
+   når rommet fyller skjermen, og glir litt videre når du går ut. */
+@keyframes gaa-inn {
+  0% {
+    clip-path: inset(14% 12% round 28px);
+    transform: scale(1.25);
+  }
+  45% {
+    clip-path: inset(0 round 0);
+    transform: scale(1);
+  }
+  100% {
+    clip-path: inset(0 round 0);
+    transform: scale(1.1);
+  }
+}
+
+@keyframes tekst-inn {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rom__bilde,
+  .rom__innhold {
+    animation: none !important;
+  }
+}
+
+@media (min-width: 900px) {
+  .vandring__spor {
+    top: 4rem;
+    justify-content: center;
+  }
+
+  .rom__innhold {
+    padding-bottom: clamp(3rem, 10vh, 6rem);
+    margin-left: max(var(--kant), calc((100vw - var(--maks)) / 2));
+    padding-left: 0;
+  }
+}

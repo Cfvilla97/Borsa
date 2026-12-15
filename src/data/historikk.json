@@ -1,0 +1,55 @@
+{
+  "_hvorfor": "Tidligere utgaver, nyeste først. Legg til et nytt år øverst etter hver turnering. 'resultater' kan være en tom liste hvis de ikke er klare ennå.",
+  "aar": [
+    {
+      "aar": 2026,
+      "tittel": "Børsa Invitational 2026",
+      "bane": "Torreby Golfklubb, Bohuslän",
+      "vinner": "Fredrik Myhre",
+      "tekst": "Tredje utgave, og første gang på Torreby. Valgt av 2025 vinner David Johansson. 21 spillere, hele slottet for oss selv og en helg som endte med at Fredrik Myhre tok seieren og valgte å komme tilbake.",
+      "bilde": null,
+      "resultater": [],
+      "merknad": "Fullstendige resultater legges inn."
+    },
+    {
+      "aar": 2025,
+      "tittel": "Børsa Invitational 2025",
+      "bane": "Knistad Golf & CC, Västergötland",
+      "vinner": "David Johansson",
+      "tekst": "Andre utgave løftet nivået. 15 spillere, tre runder og ekstraleker som fortsatt blir gjenfortalt. David Johansson vant med ett poeng og valgte Torreby for 2026.",
+      "bilde": "historikk-2025-knistad.webp",
+      "resultater": [
+        {"plass": 1, "navn": "David Johansson", "poeng": 13},
+        {"plass": 2, "navn": "Jesper Herning", "poeng": 12},
+        {"plass": 2, "navn": "Carl Fredrik Villa", "poeng": 12},
+        {"plass": 4, "navn": "Sjur Austbø", "poeng": 11},
+        {"plass": 4, "navn": "Markus Mørk", "poeng": 11},
+        {"plass": 4, "navn": "Jørgen Berg Nilsen", "poeng": 11},
+        {"plass": 7, "navn": "Nicolai Langfeldt", "poeng": 10},
+        {"plass": 8, "navn": "Petter Haga", "poeng": 9},
+        {"plass": 8, "navn": "Richard Karlsen", "poeng": 9},
+        {"plass": 8, "navn": "Fredrik Myhre", "poeng": 9},
+        {"plass": 8, "navn": "Eric Thörn", "poeng": 9},
+        {"plass": 12, "navn": "Anders Børseth", "poeng": 7},
+        {"plass": 12, "navn": "Christopher Larsen", "poeng": 7},
+        {"plass": 12, "navn": "Teodor Gladse Wergeland", "poeng": 7},
+        {"plass": 15, "navn": "Eirik Størdal", "poeng": 4}
+      ]
+    },
+    {
+      "aar": 2024,
+      "tittel": "Børsa Open 2024",
+      "bane": "Øijared Resort, Västra Götaland",
+      "vinner": "Eric Thörn",
+      "tekst": "Der alt begynte. Anders Børseth samlet en gjeng på Øijared, og formatet som i dag bærer navnet hans tok form. Eric Thörn vant og sendte turneringen videre til Knistad.",
+      "bilde": "historikk-2024-oijared.webp",
+      "resultater": [
+        {"plass": 1, "navn": "Eric Thörn", "poeng": 34},
+        {"plass": 2, "navn": "Sebastian Jönsson", "poeng": 28},
+        {"plass": 3, "navn": "Jon Sigurd Borgen", "poeng": 26, "merknad": "for Jesper Herning"},
+        {"plass": 4, "navn": "Anders Børseth", "poeng": 24}
+      ],
+      "poengEnhet": "stableford"
+    }
+  ]
+}

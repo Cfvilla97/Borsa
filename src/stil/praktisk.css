@@ -1,0 +1,56 @@
+/* Praktisk info: kort i rutenett. */
+
+.praktisk__rad,
+.praktisk__rutenett {
+  display: grid;
+  gap: 1rem;
+}
+
+.praktisk__rad {
+  margin-bottom: 1rem;
+}
+
+.info-kort {
+  background: #fff;
+  border-radius: var(--rund);
+  padding: 1.5rem 1.4rem;
+  box-shadow: 0 6px 18px rgba(22, 48, 31, 0.05);
+}
+
+.info-kort h3 {
+  font-size: 1.6rem;
+  margin-bottom: 0.5rem;
+}
+
+.info-kort p {
+  margin: 0 0 0.75rem;
+  font-size: 0.88rem;
+}
+
+.info-kort p:last-child {
+  margin-bottom: 0;
+}
+
+.info-kort--adresse {
+  background: var(--gronn);
+  color: var(--krem);
+}
+
+.info-kort--adresse .knapp {
+  margin-top: 0.5rem;
+  background: var(--gull);
+  color: var(--gronn-mork);
+}
+
+@media (min-width: 700px) {
+  .praktisk__rad,
+  .praktisk__rutenett {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 1000px) {
+  .praktisk__rutenett {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

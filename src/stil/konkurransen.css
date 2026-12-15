@@ -1,0 +1,130 @@
+/* Konkurransen: dagskort, ekstrakonkurranser og trekningen. */
+
+.dager {
+  display: grid;
+  gap: 1rem;
+}
+
+.dag {
+  background: #fff;
+  border-radius: var(--rund);
+  padding: 1.6rem 1.4rem;
+  border-top: 3px solid var(--gull);
+  box-shadow: 0 6px 18px rgba(22, 48, 31, 0.05);
+}
+
+.dag__dag {
+  font-family: var(--f-ui);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gull);
+  margin: 0 0 0.35rem;
+}
+
+.dag__navn {
+  font-size: 2rem;
+}
+
+.dag__lag {
+  font-family: var(--f-ui);
+  font-size: 0.82rem;
+  color: var(--dempet);
+  margin: 0.25rem 0 1rem;
+}
+
+.dag ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.88rem;
+}
+
+.dag li + li {
+  margin-top: 0.4rem;
+}
+
+.dag li::marker {
+  color: var(--gull);
+}
+
+.ekstra {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.ekstra li {
+  display: grid;
+  gap: 0.25rem;
+  padding: 1.1rem;
+  border-radius: var(--rund);
+  background: var(--krem-mork);
+}
+
+.ekstra strong {
+  font-family: var(--f-tittel);
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.ekstra span {
+  font-size: 0.8rem;
+  color: var(--dempet);
+}
+
+.trekning {
+  margin-top: 3rem;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  border-radius: var(--rund);
+  background: var(--gronn);
+  color: var(--krem);
+}
+
+.trekning .overlinje {
+  color: var(--gull-lys);
+}
+
+.trekning__tittel {
+  font-size: clamp(2.2rem, 9vw, 3.4rem);
+  margin: 0.4rem 0;
+}
+
+.trekning__dato {
+  font-family: var(--f-ui);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  color: rgba(246, 241, 228, 0.7);
+  margin: 0;
+}
+
+.trekning__lag {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0 0;
+  display: grid;
+  gap: 0.6rem;
+  text-align: left;
+}
+
+.trekning__lag li {
+  display: grid;
+  padding: 0.8rem 1rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+@media (min-width: 900px) {
+  .dager {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .ekstra {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

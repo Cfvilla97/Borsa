@@ -1,0 +1,220 @@
+/*
+  Grunnstil for hele siden. Farger, fonter og mellomrom samles som variabler
+  her, slik at et fargebytte bare skal gjøres ett sted.
+  Siden er skrevet mobil først: vanlige regler gjelder mobil, og
+  @media (min-width: ...) legger til det som trengs på større skjermer.
+*/
+
+:root {
+  /* Palett: gull, mørk grønn og krem, samme stemning som den gamle siden */
+  --gronn-mork: #16301f;
+  --gronn: #1e4d2b;
+  --gronn-lys: #2f6b40;
+  --gull: #b8922a;
+  --gull-lys: #d9b65a;
+  --krem: #f6f1e4;
+  --krem-mork: #ece4cf;
+  --blekk: #1a1a14;
+  --dempet: #6b6a58;
+  --linje: rgba(30, 77, 43, 0.14);
+
+  /* Fonter: Cormorant til store titler, Libre Baskerville til brødtekst med
+     karakter, DM Sans til små etiketter og knapper der lesbarhet er viktigst */
+  --f-tittel: 'Cormorant', Georgia, serif;
+  --f-tekst: 'Libre Baskerville', Georgia, serif;
+  --f-ui: 'DM Sans', system-ui, sans-serif;
+
+  --maks: 72rem;
+  --kant: clamp(1.25rem, 5vw, 3rem);
+  --bunnmeny-hoyde: 4.25rem;
+  --rund: 14px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Gjør at overskriftene ikke havner bak toppmenyen når du hopper til en seksjon */
+  scroll-padding-top: 4.5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--krem);
+  color: var(--blekk);
+  font-family: var(--f-tekst);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  /* Plass til bunnmenyen på mobil, så ingenting skjules bak den */
+  padding-bottom: calc(var(--bunnmeny-hoyde) + env(safe-area-inset-bottom));
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--gronn);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--f-tittel);
+  font-weight: 500;
+  line-height: 1.1;
+  margin: 0;
+}
+
+em {
+  font-style: italic;
+  color: var(--gull);
+}
+
+.seksjon {
+  padding: clamp(4rem, 12vw, 8rem) var(--kant);
+  max-width: var(--maks);
+  margin: 0 auto;
+}
+
+.seksjon__topp {
+  margin-bottom: 2.5rem;
+  max-width: 38rem;
+}
+
+.seksjon__tittel {
+  font-size: clamp(2.6rem, 10vw, 4.5rem);
+  margin-top: 0.35rem;
+}
+
+.overlinje {
+  font-family: var(--f-ui);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gull);
+  margin: 0;
+}
+
+.overlinje--lys {
+  color: var(--gull-lys);
+}
+
+.ingress {
+  color: var(--dempet);
+  margin-top: 1rem;
+}
+
+.underoverskrift {
+  font-size: 1.9rem;
+  margin: 3rem 0 1.25rem;
+}
+
+.knapp {
+  display: inline-block;
+  font-family: var(--f-ui);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 0.95rem 1.8rem;
+  border-radius: 999px;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.knapp:active {
+  transform: scale(0.97);
+}
+
+.knapp--gull {
+  background: var(--gull);
+  color: var(--gronn-mork);
+}
+
+.knapp--gull:hover {
+  background: var(--gull-lys);
+}
+
+.knapp--gronn {
+  background: var(--gronn);
+  color: var(--krem);
+}
+
+.merke {
+  display: inline-block;
+  font-family: var(--f-ui);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  padding: 0.4rem 0.9rem;
+}
+
+.merke--forelopig {
+  background: rgba(184, 146, 42, 0.14);
+  color: #7c5f12;
+  margin: 0 0 1.75rem;
+}
+
+.merke--liten {
+  font-size: 0.6rem;
+  padding: 0.2rem 0.55rem;
+  background: var(--krem-mork);
+  color: var(--dempet);
+  vertical-align: middle;
+  margin-left: 0.4rem;
+}
+
+/* Rolig inntoning når et element kommer på skjermen (styres av felles.js) */
+.tone-inn {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.tone-inn.er-synlig {
+  opacity: 1;
+  transform: none;
+}
+
+.bunn {
+  background: var(--gronn-mork);
+  color: rgba(246, 241, 228, 0.75);
+  text-align: center;
+  font-family: var(--f-ui);
+  font-size: 0.8rem;
+  padding: 3rem var(--kant);
+}
+
+.bunn__liten {
+  font-size: 0.7rem;
+  opacity: 0.6;
+}
+
+/* Respekterer brukere som har slått av animasjoner i systemet sitt */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .tone-inn {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+@media (min-width: 900px) {
+  body {
+    padding-bottom: 0;
+    font-size: 1rem;
+  }
+}

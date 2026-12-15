@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="no">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Børsa Invitational 2027 · Torreby Slott</title>
+    <meta name="description" content="Børsa Invitational 2027. 21. til 23. mai på Torreby Golfklubb og Torreby Slott i Bohuslän." />
+    <meta name="theme-color" content="#16301f" />
+    <!-- Gjør at overganger mellom visninger blir myke i nettlesere som støtter det -->
+    <meta name="view-transition" content="same-origin" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Libre+Baskerville:ital@0;1&display=swap"
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" as="image" href="/bilder/torreby-slott-luft.webp" />
+  </head>
+  <body>
+    <!--
+      Siden er én lang side med seksjoner. Innholdet i hver seksjon lages av
+      JavaScript fra filene i src/data, slik at tekst og tall kan endres uten
+      å røre HTML. Denne filen er bare skjelettet.
+    -->
+    <header class="topp">
+      <a class="topp__logo" href="#hjem">Børsa <em>Invitational</em></a>
+      <nav class="topp__meny" aria-label="Hovedmeny" data-meny></nav>
+    </header>
+
+    <main>
+      <section id="hjem" class="hero" data-seksjon="Hjem"></section>
+      <section id="slottet" class="seksjon slottet" data-seksjon="Slottet"></section>
+      <section id="banen" class="seksjon banen" data-seksjon="Banen"></section>
+      <section id="konkurransen" class="seksjon konkurransen" data-seksjon="Konkurransen"></section>
+      <section id="praktisk" class="seksjon praktisk" data-seksjon="Praktisk"></section>
+      <section id="historikk" class="seksjon historikk" data-seksjon="Historikk"></section>
+    </main>
+
+    <footer class="bunn">
+      <p>Børsa Invitational · Est. 2024 · Arrangert av Anders Børseth</p>
+      <p class="bunn__liten">Bilder av slottet og banen brukes med tillatelse fra Torreby Slott og Torreby GK.</p>
+    </footer>
+
+    <!-- Nederste meny vises bare på mobil (se nav.css) -->
+    <nav class="bunnmeny" aria-label="Snarveier" data-meny></nav>
+
+    <!-- Detaljvisning for ett hull. Fylles av src/seksjoner/banen.js -->
+    <dialog class="hullvisning" data-hullvisning></dialog>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

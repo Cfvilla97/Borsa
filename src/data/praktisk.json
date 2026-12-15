@@ -1,0 +1,19 @@
+{
+  "_hvorfor": "Praktisk informasjon. Felt med 'avklares: true' vises med en dempet merkelapp til de er bekreftet for 2027.",
+  "adresse": {
+    "navn": "Torreby Slott",
+    "linjer": ["Torreby Slott 70A", "455 93 Munkedal, Sverige"],
+    "kart": "https://www.google.com/maps/search/?api=1&query=Torreby+Slott+70A+455+93+Munkedal"
+  },
+  "kontakt": {
+    "telefon": "+46 73 387 25 30",
+    "epost": "post@torrebyslott.se",
+    "resepsjon": "Mandag til søndag 08:00 til 22:00"
+  },
+  "kort": [
+    {"tittel": "Innsjekk", "tekst": "Tidspunkt for innsjekk kommer. I 2026 skjedde innsjekk etter første runde.", "avklares": true},
+    {"tittel": "Overnatting", "tekst": "Slottet har 7 suiter og 26 senger. To ekstra gjestesenger på hjul gjør at alle 28 får plass. Romfordelingen kommer.", "avklares": true},
+    {"tittel": "WiFi", "tekst": "I 2026 var nettet TGK-Guest uten passord. Bekreftes før avreise.", "avklares": true},
+    {"tittel": "Betaling", "tekst": "Hotell og greenfee betales individuelt. Detaljer om beløp og betaling kommer.", "avklares": true}
+  ]
+}

@@ -1,0 +1,255 @@
+{
+  "_hvorfor": "Hulldata for Torreby GK, lest fra Caddee-guiden. Lengder i meter. Hull med 'ikkeBekreftet' får et lite varsel på siden til de er sjekket mot scorekortet: slett feltet når lengden er bekreftet.",
+  "bane": "Torreby Golfklubb",
+  "slope": null,
+  "rating": null,
+  "tees": [
+    {
+      "id": "vit",
+      "navn": "Vit",
+      "farge": "#f4f1e8"
+    },
+    {
+      "id": "gul",
+      "navn": "Gul",
+      "farge": "#e2b93b"
+    },
+    {
+      "id": "bla",
+      "navn": "Blå",
+      "farge": "#3a6ea5"
+    },
+    {
+      "id": "rod",
+      "navn": "Rød",
+      "farge": "#b8402f"
+    },
+    {
+      "id": "orange",
+      "navn": "Orange",
+      "farge": "#e07b2e"
+    }
+  ],
+  "standardTee": "gul",
+  "hull": [
+    {
+      "hull": 1,
+      "par": 5,
+      "index": 15,
+      "lengder": {
+        "vit": 441,
+        "gul": 411,
+        "bla": 379,
+        "rod": 352,
+        "orange": 280
+      }
+    },
+    {
+      "hull": 2,
+      "par": 4,
+      "index": 5,
+      "lengder": {
+        "vit": 336,
+        "gul": 330,
+        "bla": 324,
+        "rod": 280,
+        "orange": 227
+      }
+    },
+    {
+      "hull": 3,
+      "par": 4,
+      "index": 1,
+      "lengder": {
+        "vit": 413,
+        "gul": 393,
+        "bla": 372,
+        "rod": 313,
+        "orange": 258
+      }
+    },
+    {
+      "hull": 4,
+      "par": 5,
+      "index": 9,
+      "lengder": {
+        "vit": 443,
+        "gul": 436,
+        "bla": 428,
+        "rod": 388,
+        "orange": 299
+      }
+    },
+    {
+      "hull": 5,
+      "par": 3,
+      "index": 17,
+      "lengder": {
+        "vit": 147,
+        "gul": 138,
+        "bla": 138,
+        "rod": 105,
+        "orange": 105
+      }
+    },
+    {
+      "hull": 6,
+      "par": 4,
+      "index": 7,
+      "lengder": {
+        "vit": 332,
+        "gul": 322,
+        "bla": 307,
+        "rod": 286,
+        "orange": 209
+      }
+    },
+    {
+      "hull": 7,
+      "par": 4,
+      "index": 13,
+      "lengder": {
+        "vit": 297,
+        "gul": 291,
+        "bla": 255,
+        "rod": 255,
+        "orange": 198
+      }
+    },
+    {
+      "hull": 8,
+      "par": 5,
+      "index": 11,
+      "lengder": {
+        "vit": 478,
+        "gul": 457,
+        "bla": 394,
+        "rod": 390,
+        "orange": 315
+      }
+    },
+    {
+      "hull": 9,
+      "par": 3,
+      "index": 3,
+      "lengder": {
+        "vit": 178,
+        "gul": 171,
+        "bla": 168,
+        "rod": 115,
+        "orange": 115
+      }
+    },
+    {
+      "hull": 10,
+      "par": 3,
+      "index": 18,
+      "lengder": {
+        "vit": 109,
+        "gul": 109,
+        "bla": 109,
+        "rod": 109,
+        "orange": 109
+      },
+      "ikkeBekreftet": "Alle tees står oppført med 109 meter. Sjekkes mot scorekortet."
+    },
+    {
+      "hull": 11,
+      "par": 5,
+      "index": 6,
+      "lengder": {
+        "vit": 502,
+        "gul": 497,
+        "bla": 443,
+        "rod": 418,
+        "orange": 418
+      }
+    },
+    {
+      "hull": 12,
+      "par": 3,
+      "index": 2,
+      "lengder": {
+        "vit": 159,
+        "gul": 154,
+        "bla": 143,
+        "rod": 112,
+        "orange": 112
+      }
+    },
+    {
+      "hull": 13,
+      "par": 4,
+      "index": 10,
+      "lengder": {
+        "vit": 279,
+        "gul": 216,
+        "bla": 193,
+        "rod": 183,
+        "orange": 130
+      },
+      "ikkeBekreftet": "Stort sprang fra vit (279) til gul (216). Sjekkes mot scorekortet."
+    },
+    {
+      "hull": 14,
+      "par": 5,
+      "index": 16,
+      "lengder": {
+        "vit": 443,
+        "gul": 441,
+        "bla": 392,
+        "rod": 354,
+        "orange": 354
+      }
+    },
+    {
+      "hull": 15,
+      "par": 4,
+      "index": 12,
+      "lengder": {
+        "vit": 299,
+        "gul": 294,
+        "bla": 269,
+        "rod": 265,
+        "orange": 201
+      }
+    },
+    {
+      "hull": 16,
+      "par": 3,
+      "index": 14,
+      "lengder": {
+        "vit": 136,
+        "gul": 136,
+        "bla": 126,
+        "rod": 126,
+        "orange": 126
+      }
+    },
+    {
+      "hull": 17,
+      "par": 4,
+      "index": 4,
+      "lengder": {
+        "vit": 387,
+        "gul": 313,
+        "bla": 308,
+        "rod": 278,
+        "orange": 259
+      },
+      "ikkeBekreftet": "Stort sprang fra vit (387) til gul (313). Sjekkes mot scorekortet."
+    },
+    {
+      "hull": 18,
+      "par": 4,
+      "index": 8,
+      "lengder": {
+        "vit": 331,
+        "gul": 322,
+        "bla": 270,
+        "rod": 266,
+        "orange": 224
+      }
+    }
+  ]
+}

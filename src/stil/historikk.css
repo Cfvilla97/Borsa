@@ -1,0 +1,139 @@
+/* Historikk: tidslinje med ett år per blokk. */
+
+.tidslinje {
+  position: relative;
+  display: grid;
+  gap: 2.5rem;
+}
+
+/* Den tynne gulllinjen som binder årene sammen */
+.tidslinje::before {
+  content: '';
+  position: absolute;
+  top: 0.6rem;
+  bottom: 0;
+  left: 0.3rem;
+  width: 1px;
+  background: linear-gradient(180deg, var(--gull), transparent);
+}
+
+.utgave {
+  position: relative;
+  padding-left: 1.75rem;
+}
+
+.utgave::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55rem;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  background: var(--gull);
+  box-shadow: 0 0 0 4px var(--krem);
+}
+
+.utgave__aar {
+  font-family: var(--f-tittel);
+  font-size: 1.4rem;
+  color: var(--gull);
+  margin: 0 0 0.6rem;
+}
+
+.utgave__bilde {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--rund);
+  margin-bottom: 1.1rem;
+}
+
+.utgave h3 {
+  font-size: 2rem;
+}
+
+.utgave__bane {
+  font-family: var(--f-ui);
+  font-size: 0.8rem;
+  color: var(--dempet);
+  margin: 0.2rem 0 0.75rem;
+}
+
+.utgave__vinner {
+  font-family: var(--f-tittel);
+  font-size: 1.35rem;
+  margin: 0 0 0.5rem;
+}
+
+.utgave__vinner span {
+  font-family: var(--f-ui);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gull);
+  margin-right: 0.4rem;
+}
+
+.utgave p {
+  font-size: 0.9rem;
+}
+
+.utgave__merknad {
+  font-style: italic;
+  color: var(--dempet);
+}
+
+.utgave__resultater summary {
+  cursor: pointer;
+  font-family: var(--f-ui);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--gronn);
+  padding: 0.5rem 0;
+}
+
+.utgave__resultater ol {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 0;
+  border-top: 1px solid var(--linje);
+}
+
+.utgave__resultater li {
+  display: grid;
+  grid-template-columns: 2rem 1fr auto;
+  gap: 0.5rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--linje);
+  font-family: var(--f-ui);
+  font-size: 0.85rem;
+}
+
+.utgave__resultater .plass {
+  color: var(--gull);
+  font-weight: 600;
+}
+
+.utgave__resultater small {
+  color: var(--dempet);
+}
+
+@media (min-width: 900px) {
+  .utgave {
+    display: grid;
+    grid-template-columns: 8rem 1fr;
+    gap: 2rem;
+    padding-left: 2.5rem;
+  }
+
+  .utgave__aar {
+    font-size: 2.4rem;
+    margin: 0;
+  }
+
+  .utgave__kropp {
+    max-width: 40rem;
+  }
+}
