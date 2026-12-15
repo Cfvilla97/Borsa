@@ -1,0 +1,12 @@
+// Oppsett for Cloudflare Workers.
+// Cloudflare bygger siden selv fra GitHub (npm run build), og
+// "npx wrangler deploy" laster deretter opp innholdet i dist/.
+// Siden er bare statiske filer, så vi trenger ikke noe Worker-skript:
+// Cloudflare serverer filene direkte fra "assets".
+{
+  "name": "borsa",
+  "compatibility_date": "2026-12-15",
+  "assets": {
+    "directory": "./dist"
+  }
+}

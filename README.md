@@ -63,6 +63,7 @@ public/bilder/        bilder, kopieres rett til den ferdige siden
 
 ## Publisering
 
-Siden bygges og publiseres av Cloudflare Pages hver gang `main` oppdateres på GitHub.
-Innstillinger i Cloudflare: byggkommando `npm run build`, mappe `dist`.
+Siden bygges og publiseres av Cloudflare Workers hver gang `main` oppdateres på GitHub.
+Innstillinger i Cloudflare: byggkommando `npm run build`, deploy-kommando `npx wrangler deploy`.
+wrangler.jsonc forteller Cloudflare at innholdet i `dist` skal serveres som statiske filer.
 Se HOSTING.md for domene, DNS og hvordan det gamle Pages-prosjektet byttes ut.
