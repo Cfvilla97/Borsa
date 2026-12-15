@@ -4,7 +4,11 @@ import bane from '../data/bane.json';
 import { esc, seksjonstopp, medOvergang } from './felles.js';
 
 // Huskes mellom besøk, så du slipper å velge tee hver gang.
-let valgtTee = localStorage.getItem('borsa-tee') ?? bane.standardTee;
+// try/catch fordi lagring kan være slått av i private faner
+let valgtTee = bane.standardTee;
+try {
+  valgtTee = localStorage.getItem('borsa-tee') ?? valgtTee;
+} catch {}
 if (!bane.tees.some((t) => t.id === valgtTee)) valgtTee = bane.standardTee;
 
 const sum = (liste) => liste.reduce((a, b) => a + b, 0);
@@ -35,7 +39,9 @@ export function lagBanen(el) {
   el.querySelectorAll('[data-tee]').forEach((knapp) =>
     knapp.addEventListener('click', () => {
       valgtTee = knapp.dataset.tee;
-      localStorage.setItem('borsa-tee', valgtTee);
+      try {
+        localStorage.setItem('borsa-tee', valgtTee);
+      } catch {}
       medOvergang(() => tegn(el));
     })
   );

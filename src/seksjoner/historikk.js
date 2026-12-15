@@ -15,7 +15,7 @@ export function lagHistorikk(el) {
 
 function aarHTML(a) {
   const bilde = a.bilde
-    ? `<img class="utgave__bilde" src="/bilder/${esc(a.bilde)}" alt="${esc(a.tittel)}" loading="lazy" decoding="async" />`
+    ? `<img class="utgave__bilde" src="${import.meta.env.BASE_URL}bilder/${esc(a.bilde)}" alt="${esc(a.tittel)}" loading="lazy" decoding="async" />`
     : '';
   const enhet = a.poengEnhet === 'stableford' ? 'p' : 'poeng';
 

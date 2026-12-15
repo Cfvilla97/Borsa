@@ -32,7 +32,7 @@ function romHTML(r, i, antall) {
   // Uten bilde får rommet en fargeflate med tallet, slik at vandringen ser
   // gjennomtenkt ut også før vi har egne bilder.
   const bilde = r.bilde
-    ? `<img src="/bilder/${esc(r.bilde)}" alt="${esc(r.alt)}" loading="lazy" decoding="async" />`
+    ? `<img src="${import.meta.env.BASE_URL}bilder/${esc(r.bilde)}" alt="${esc(r.alt)}" loading="lazy" decoding="async" />`
     : `<div class="rom__plassholder" aria-hidden="true"><span>${String(i + 1).padStart(2, '0')}</span></div>`;
 
   return `
