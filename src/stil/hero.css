@@ -147,6 +147,7 @@
   height: 40px;
   border-radius: 50%;
   border: 1.5px solid var(--gull-lys);
+  background: var(--gronn);
   object-fit: cover;
 }
 
